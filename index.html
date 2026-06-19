@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PromptVault AI — The World's Most Advanced AI Prompt Platform</title>
+<style>
+:root{
+  --bg:#07070f;--bg2:#0e0e1c;--bg3:#161628;--border:#1e1e38;
+  --text:#f0f0ff;--text2:#8888b0;--text3:#44445a;
+  --accent:#7c5cfc;--accent2:#a78bfa;--accent3:#c45cfc;
+  --card:#0e0e1c;--sidebar:#09091a;
+  --tag:#1a1535;--tagc:#a78bfa;--inp:#09091a;
+  --green:#34d399;--gbg:#052e1a;--gborder:#0d5c30;
+  --shadow:0 20px 60px rgba(0,0,0,0.6);
+  --grad:linear-gradient(135deg,#6d44fc,#c44dfc);
+  --grad2:linear-gradient(135deg,#7c5cfc22,#c45cfc22);
+}
+[data-theme="light"]{
+  --bg:#fafafa;--bg2:#ffffff;--bg3:#f0f0ff;--border:#e0e0f8;
+  --text:#0a0a1e;--text2:#404068;--text3:#a0a0c0;
+  --accent:#5b3ee8;--accent2:#7c5cfc;--accent3:#a040e0;
+  --card:#ffffff;--sidebar:#f8f8ff;
+  --tag:#eeeaff;--tagc:#4a28c8;--inp:#f5f5ff;
+  --shadow:0 20px 60px rgba(100,80,200,0.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+img{display:block;}
+
+/* ─── HEADER ─── */
+.hdr{
+  background:var(--bg)cc;border-bottom:1px solid var(--border);
+  padding:0 40px;height:64px;display:flex;align-items:center;
+  justify-content:space-between;position:sticky;top:0;z-index:300;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+}
+.logo{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;cursor:pointer;letter-spacing:-0.3px;}
+.logo-ic{width:38px;height:38px;background:var(--grad);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:0 4px 16px rgba(124,92,252,0.4);}
+.hdr-nav{display:flex;align-items:center;gap:2px;}
+.nav-link{padding:8px 16px;border-radius:9px;font-size:14px;font-weight:500;color:var(--text2);transition:all 0.15s;cursor:pointer;border:none;background:transparent;}
+.nav-link:hover{background:var(--bg3);color:var(--text);}
+.hdr-right{display:flex;align-items:center;gap:10px;}
+.btn-login{padding:8px 18px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px;font-weight:600;transition:all 0.2s;}
+.btn-login:hover{background:var(--bg3);color:var(--text);border-color:var(--accent);}
+.btn-signup{padding:9px 22px;border-radius:10px;border:none;background:var(--grad);color:#fff;font-size:13px;font-weight:700;transition:all 0.2s;box-shadow:0 4px 16px rgba(124,92,252,0.3);}
+.btn-signup:hover{opacity:0.88;transform:translateY(-1px);box-shadow:0 8px 24px rgba(124,92,252,0.4);}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:16px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.theme-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.lang-sel{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:7px 11px;border-radius:9px;font-size:12px;font-weight:500;}
+.ham{display:none;width:38px;height:38px;border-radius:9px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:20px;align-items:center;justify-content:center;}
+.api-dot{font-size:11px;padding:5px 12px;border-radius:20px;background:var(--bg3);border:1px solid var(--border);color:var(--text3);white-space:nowrap;font-weight:600;}
+.api-dot.on{background:var(--gbg);border-color:var(--gborder);color:var(--green);}
+
+/* ─── PAGES ─── */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ─── HERO ─── */
+.hero-wrap{
+  min-height:calc(100vh - 64px);
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:80px 24px 60px;
+  background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(124,92,252,0.18) 0%,transparent 70%);
+  position:relative;overflow:hidden;
+}
+.hero-wrap::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(196,92,252,0.06) 0%,transparent 50%);pointer-events:none;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 20px;border-radius:40px;background:var(--tag);border:1px solid var(--accent)44;color:var(--accent2);font-size:12px;font-weight:700;margin-bottom:32px;letter-spacing:0.06em;text-transform:uppercase;}
+.hero h1{font-size:clamp(40px,7.5vw,80px);font-weight:900;line-height:1.0;margin-bottom:28px;max-width:960px;letter-spacing:-2px;}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:clamp(16px,2.2vw,21px);color:var(--text2);max-width:640px;line-height:1.75;margin-bottom:48px;}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:72px;}
+.btn-h1{padding:16px 36px;border-radius:14px;border:none;background:var(--grad);color:#fff;font-size:16px;font-weight:800;letter-spacing:-0.2px;transition:all 0.25s;box-shadow:0 8px 32px rgba(124,92,252,0.35);}
+.btn-h1:hover{opacity:0.88;transform:translateY(-3px);box-shadow:0 16px 48px rgba(124,92,252,0.45);}
+.btn-h2{padding:16px 32px;border-radius:14px;border:1px solid var(--border);background:var(--bg2);color:var(--text2);font-size:16px;font-weight:700;transition:all 0.2s;}
+.btn-h2:hover{background:var(--bg3);color:var(--text);border-color:var(--accent)44;}
+.stats-row{display:flex;gap:56px;flex-wrap:wrap;justify-content:center;}
+.stat{text-align:center;}
+.stat-n{font-size:40px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-1px;}
+.stat-l{font-size:13px;color:var(--text3);margin-top:6px;font-weight:500;text-transform:uppercase;letter-spacing:0.05em;}
+
+/* ─── SECTIONS ─── */
+.sec{padding:100px 24px;max-width:1160px;margin:0 auto;}
+.sec-center{text-align:center;}
+.sec-badge{display:inline-block;padding:5px 16px;border-radius:20px;background:var(--tag);border:1px solid var(--border);color:var(--accent2);font-size:11px;font-weight:800;margin-bottom:20px;letter-spacing:0.1em;text-transform:uppercase;}
+.sec-title{font-size:clamp(28px,4.5vw,48px);font-weight:900;margin-bottom:16px;letter-spacing:-1px;}
+.sec-sub{font-size:16px;color:var(--text2);max-width:560px;line-height:1.75;margin-bottom:56px;}
+.sec-sub.center{margin:0 auto 56px;}
+.sec-full{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:100px 24px;}
+
+/* ─── STEPS ─── */
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+.step-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;position:relative;overflow:hidden;transition:all 0.25s;}
+.step-card:hover{border-color:var(--accent)66;transform:translateY(-4px);box-shadow:0 16px 48px rgba(124,92,252,0.1);}
+.step-card::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);}
+.step-n{font-size:52px;font-weight:900;background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:16px;line-height:1;}
+.step-title{font-size:17px;font-weight:800;margin-bottom:10px;letter-spacing:-0.3px;}
+.step-desc{font-size:14px;color:var(--text2);line-height:1.75;}
+
+/* ─── FEATURES ─── */
+.feats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+.feat{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;transition:all 0.25s;}
+.feat:hover{border-color:var(--accent)66;transform:translateY(-4px);box-shadow:0 16px 48px rgba(124,92,252,0.1);}
+.feat-ic{width:52px;height:52px;background:var(--tag);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px;}
+.feat-title{font-size:16px;font-weight:800;margin-bottom:10px;letter-spacing:-0.3px;}
+.feat-desc{font-size:13px;color:var(--text2);line-height:1.75;}
+
+/* ─── CATEGORIES ─── */
+.cats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;}
+.cat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 18px;text-align:center;cursor:pointer;transition:all 0.25s;}
+.cat-card:hover{border-color:var(--accent);background:var(--tag);transform:translateY(-3px);box-shadow:0 12px 36px rgba(124,92,252,0.12);}
+.cat-ic{font-size:32px;margin-bottom:10px;}
+.cat-name{font-size:13px;font-weight:700;margin-bottom:4px;}
+.cat-count{font-size:11px;color:var(--text3);font-weight:500;}
+
+/* ─── TESTIMONIALS ─── */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.testi{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;}
+.testi-stars{color:#f59e0b;font-size:15px;letter-spacing:2px;margin-bottom:16px;}
+.testi-txt{font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:20px;font-style:italic;}
+.testi-auth{display:flex;align-items:center;gap:12px;}
+.testi-av{width:42px;height:42px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.testi-name{font-size:14px;font-weight:800;}
+.testi-role{font-size:12px;color:var(--text3);}
+
+/* ─── CTA ─── */
+.cta-box{
+  background:linear-gradient(135deg,rgba(109,68,252,0.12),rgba(196,92,252,0.12));
+  border:1px solid var(--accent)33;border-radius:28px;
+  padding:80px 40px;text-align:center;
+  margin:0 24px 80px;position:relative;overflow:hidden;
+}
+.cta-box::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(124,92,252,0.06) 0%,transparent 60%);pointer-events:none;}
+.cta-title{font-size:clamp(28px,4vw,48px);font-weight:900;margin-bottom:16px;letter-spacing:-1px;}
+.cta-sub{font-size:16px;color:var(--text2);margin-bottom:40px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.75;}
+
+/* ─── FOOTER ─── */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 40px 32px;}
+.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:40px;max-width:1160px;margin:0 auto 40px;}
+.footer-desc{font-size:13px;color:var(--text2);line-height:1.8;max-width:280px;margin-top:14px;}
+.footer-col-title{font-size:12px;font-weight:800;margin-bottom:18px;color:var(--text);text-transform:uppercase;letter-spacing:0.08em;}
+.footer-col a{display:block;font-size:13px;color:var(--text2);margin-bottom:10px;transition:color 0.15s;cursor:pointer;font-weight:500;}
+.footer-col a:hover{color:var(--accent2);}
+.footer-bottom{max-width:1160px;margin:0 auto;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:12px;color:var(--text3);}
+
+/* ─── APP PAGE ─── */
+.app-layout{display:flex;height:calc(100vh - 64px);overflow:hidden;}
+.sidebar{width:218px;min-width:218px;background:var(--sidebar);border-right:1px solid var(--border);padding:20px 12px;overflow-y:auto;transition:transform 0.3s;}
+.sb-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.12em;padding:0 10px;margin-bottom:12px;font-weight:700;}
+.cat-btn{width:100%;text-align:left;display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:11px;border:none;background:transparent;color:var(--text2);font-size:13px;font-weight:500;margin-bottom:3px;transition:all 0.15s;}
+.cat-btn:hover{background:var(--bg3);color:var(--text);}
+.cat-btn.active{background:var(--tag);color:var(--accent2);font-weight:700;}
+.main-area{flex:1;overflow-y:auto;padding:24px;}
+.tabs{display:flex;gap:2px;margin-bottom:24px;border-bottom:1px solid var(--border);overflow-x:auto;}
+.tabs::-webkit-scrollbar{height:0;}
+.tab{padding:10px 18px;font-size:13px;font-weight:600;border:none;background:transparent;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.15s;white-space:nowrap;}
+.tab:hover{color:var(--text2);}
+.tab.active{color:var(--accent2);border-bottom-color:var(--accent2);}
+.bdg{font-size:10px;padding:2px 8px;border-radius:20px;margin-left:5px;font-weight:700;}
+.bf{background:var(--gbg);color:var(--green);}
+.bp{background:var(--tag);color:var(--tagc);}
+.pane{display:none;}
+.pane.active{display:block;}
+.srch{width:100%;padding:11px 18px;background:var(--inp);border:1px solid var(--border);border-radius:13px;color:var(--text);font-size:14px;outline:none;margin-bottom:20px;transition:border 0.15s;font-weight:500;}
+.srch:focus{border-color:var(--accent);}
+.srch::placeholder{color:var(--text3);}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;cursor:pointer;transition:all 0.2s;}
+.card:hover{border-color:var(--accent)66;transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,92,252,0.12);}
+.card.sel{border-color:var(--accent);background:var(--tag);}
+.ct{font-size:14px;font-weight:700;margin-bottom:6px;letter-spacing:-0.2px;}
+.cd{font-size:12px;color:var(--text2);line-height:1.65;}
+.ctg{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;background:var(--tag);color:var(--tagc);margin-top:10px;font-weight:600;}
+.panel{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:16px;}
+.ptitle{font-size:16px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-0.3px;}
+.plabel{font-size:12px;color:var(--text3);margin-bottom:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;}
+.ta{width:100%;padding:13px 16px;background:var(--inp);border:1px solid var(--border);border-radius:13px;color:var(--text);font-size:14px;font-family:inherit;resize:vertical;min-height:88px;outline:none;transition:border 0.15s;line-height:1.65;}
+.ta:focus{border-color:var(--accent);}
+.ta::placeholder{color:var(--text3);}
+.brow{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;}
+.btn{padding:10px 22px;border-radius:11px;border:none;font-size:13px;font-weight:700;transition:all 0.2s;display:inline-flex;align-items:center;gap:7px;letter-spacing:-0.1px;}
+.bpri{background:var(--grad);color:#fff;box-shadow:0 4px 16px rgba(124,92,252,0.3);}
+.bpri:hover{opacity:0.88;transform:translateY(-1px);}
+.bpri:disabled{opacity:0.35;cursor:not-allowed;transform:none;}
+.bout{background:transparent;color:var(--text2);border:1px solid var(--border);}
+.bout:hover{background:var(--bg3);color:var(--text);}
+.bgrn{background:#052e1a;color:#34d399;border:1px solid #0d5c30;}
+.bgrn:hover{background:#073d22;}
+.bora{background:#2e1005;color:#fb923c;border:1px solid #5c2a0d;}
+.bora:hover{background:#3d1607;}
+.outbox{background:var(--inp);border:1px solid var(--border);border-radius:13px;padding:18px;font-size:13px;color:var(--text2);line-height:1.85;white-space:pre-wrap;word-break:break-word;min-height:88px;}
+.orow{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap;}
+.bcopy{padding:7px 16px;background:var(--bg3);color:var(--text2);border:1px solid var(--border);border-radius:9px;font-size:12px;font-weight:600;transition:all 0.15s;display:inline-flex;align-items:center;gap:5px;}
+.bcopy:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.bext{padding:7px 16px;background:transparent;color:var(--accent2);border:1px solid var(--border);border-radius:9px;font-size:12px;font-weight:600;text-decoration:none;transition:all 0.15s;display:inline-flex;align-items:center;gap:5px;}
+.bext:hover{background:var(--tag);}
+.api-sec{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:18px;margin-top:16px;}
+.api-row{display:flex;gap:10px;margin-top:10px;}
+.api-inp{flex:1;padding:9px 14px;background:var(--inp);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:13px;outline:none;transition:border 0.15s;min-width:0;font-weight:500;}
+.api-inp:focus{border-color:var(--accent);}
+.api-inp::placeholder{color:var(--text3);}
+.load{display:inline-flex;gap:5px;align-items:center;}
+.load span{width:7px;height:7px;border-radius:50%;background:var(--accent2);animation:pulse 1s infinite;}
+.load span:nth-child(2){animation-delay:0.15s;}
+.load span:nth-child(3){animation-delay:0.3s;}
+@keyframes pulse{0%,80%,100%{transform:scale(0.6);opacity:0.4}40%{transform:scale(1);opacity:1}}
+
+/* ─── PRICING ─── */
+.pricing-wrap{max-width:1160px;margin:0 auto;padding:80px 24px;}
+.pg-title{font-size:clamp(32px,5vw,56px);font-weight:900;text-align:center;margin-bottom:14px;letter-spacing:-1.5px;}
+.pg-sub{font-size:17px;color:var(--text2);text-align:center;margin-bottom:20px;line-height:1.7;}
+.cur-toggle{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:56px;}
+.cur-btn{padding:8px 22px;border-radius:40px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px;font-weight:700;transition:all 0.2s;letter-spacing:0.02em;}
+.cur-btn.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 4px 16px rgba(124,92,252,0.3);}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;}
+.price-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:36px 32px;position:relative;transition:all 0.25s;}
+.price-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.price-card.pop{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 20px 60px rgba(124,92,252,0.15);}
+.pop-badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:11px;font-weight:800;padding:5px 18px;border-radius:40px;white-space:nowrap;letter-spacing:0.05em;box-shadow:0 4px 16px rgba(124,92,252,0.4);}
+.price-name{font-size:11px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:12px;}
+.price-amt{font-size:54px;font-weight:900;line-height:1;margin-bottom:4px;letter-spacing:-2px;}
+.price-per{font-size:14px;color:var(--text3);margin-bottom:8px;font-weight:500;}
+.price-orig{font-size:13px;color:var(--text3);text-decoration:line-through;margin-bottom:20px;font-weight:500;}
+.price-desc{font-size:14px;color:var(--text2);margin-bottom:24px;line-height:1.7;}
+.price-div{height:1px;background:var(--border);margin-bottom:20px;}
+.price-feats{list-style:none;margin-bottom:28px;}
+.price-feats li{font-size:13px;color:var(--text2);padding:8px 0;display:flex;align-items:flex-start;gap:10px;border-bottom:1px solid var(--border)44;}
+.price-feats li:last-child{border-bottom:none;}
+.check{color:var(--green);font-weight:800;flex-shrink:0;margin-top:2px;}
+.cross{color:var(--text3);font-weight:800;flex-shrink:0;margin-top:2px;}
+.price-feats li.no{color:var(--text3);}
+.btn-pp{width:100%;padding:13px;border-radius:13px;border:none;font-size:14px;font-weight:800;transition:all 0.2s;letter-spacing:-0.2px;}
+.btn-pp-p{background:var(--grad);color:#fff;box-shadow:0 4px 16px rgba(124,92,252,0.3);}
+.btn-pp-p:hover{opacity:0.88;transform:translateY(-1px);}
+.btn-pp-o{background:transparent;color:var(--text2);border:1px solid var(--border);}
+.btn-pp-o:hover{background:var(--bg3);color:var(--text);}
+
+/* ─── CONTACT ─── */
+.contact-wrap{max-width:1060px;margin:0 auto;padding:80px 24px;}
+.cg{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;}
+.ci-title{font-size:28px;font-weight:900;margin-bottom:14px;letter-spacing:-0.5px;}
+.ci-desc{font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:32px;}
+.ci-item{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--border);}
+.ci-item:last-child{border-bottom:none;}
+.ci-ic{width:44px;height:44px;background:var(--tag);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.ci-title2{font-size:13px;font-weight:700;margin-bottom:3px;}
+.ci-val{font-size:13px;color:var(--text2);}
+.cform{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:36px;}
+.fg{margin-bottom:18px;}
+.flabel{font-size:11px;color:var(--text2);margin-bottom:8px;display:block;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;}
+.finput{width:100%;padding:11px 16px;background:var(--inp);border:1px solid var(--border);border-radius:11px;color:var(--text);font-size:14px;outline:none;transition:border 0.15s;font-family:inherit;font-weight:500;}
+.finput:focus{border-color:var(--accent);}
+.finput::placeholder{color:var(--text3);}
+.ftextarea{width:100%;padding:11px 16px;background:var(--inp);border:1px solid var(--border);border-radius:11px;color:var(--text);font-size:14px;outline:none;resize:vertical;min-height:120px;font-family:inherit;transition:border 0.15s;font-weight:500;}
+.ftextarea:focus{border-color:var(--accent);}
+.ftextarea::placeholder{color:var(--text3);}
+
+/* ─── MODAL ─── */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:500;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);}
+.modal-ov.show{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:24px;padding:36px;width:100%;max-width:440px;position:relative;}
+.modal-x{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:16px;display:flex;align-items:center;justify-content:center;transition:all 0.15s;}
+.modal-x:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.modal-title{font-size:26px;font-weight:900;margin-bottom:6px;letter-spacing:-0.5px;}
+.modal-sub{font-size:13px;color:var(--text2);margin-bottom:26px;line-height:1.6;}
+.modal-tabs{display:flex;gap:4px;background:var(--bg3);padding:4px;border-radius:13px;margin-bottom:26px;}
+.modal-tab{flex:1;padding:10px;border-radius:10px;border:none;background:transparent;color:var(--text2);font-size:13px;font-weight:700;transition:all 0.2s;}
+.modal-tab.active{background:var(--bg2);color:var(--text);box-shadow:0 2px 12px rgba(0,0,0,0.3);}
+.social-btn{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-size:13px;font-weight:700;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;}
+.social-btn:hover{background:var(--border);}
+.divider{display:flex;align-items:center;gap:14px;margin:18px 0;color:var(--text3);font-size:12px;font-weight:600;}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border);}
+
+/* ─── MISC ─── */
+.sb-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:150;}
+.sb-ov.show{display:block;}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--gbg);border:1px solid var(--gborder);color:var(--green);padding:12px 22px;border-radius:12px;font-size:13px;font-weight:600;z-index:9999;display:none;box-shadow:0 8px 24px rgba(0,0,0,0.3);}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+/* ─── MOBILE ─── */
+@media(max-width:900px){
+  .hdr{padding:0 16px;height:56px;}
+  .hdr-nav{display:none;}
+  .ham{display:flex;}
+  .lang-sel,.api-dot{display:none;}
+  .app-layout{position:relative;}
+  .sidebar{position:fixed;left:0;top:56px;bottom:0;z-index:160;transform:translateX(-100%);width:250px;min-width:250px;}
+  .sidebar.open{transform:translateX(0);}
+  .main-area{padding:16px;}
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;}
+  .cg{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .cta-box{padding:48px 20px;margin:0 16px 48px;}
+  .api-row{flex-direction:column;}
+  .stats-row{gap:32px;}
+  .hero-wrap{padding:48px 16px 48px;}
+  .sec{padding:64px 16px;}
+}
+@media(max-width:500px){
+  .footer-grid{grid-template-columns:1fr;}
+  .cats-grid{grid-template-columns:repeat(3,1fr);}
+  .pgrid{grid-template-columns:1fr 1fr;}
+  .price-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button class="ham" id="ham" onclick="toggleSB()">☰</button>
+    <div class="logo" onclick="showPage('home')">
+      <div class="logo-ic">✦</div>
+      <span>PromptVault AI</span>
+    </div>
+  </div>
+  <nav class="hdr-nav">
+    <button class="nav-link" onclick="showPage('home')">Home</button>
+    <button class="nav-link" onclick="showPage('app')">🚀 Launch App</button>
+    <button class="nav-link" onclick="showPage('pricing')">Pricing</button>
+    <button class="nav-link" onclick="showPage('contact')">Contact</button>
+  </nav>
+  <div class="hdr-right">
+    <div class="api-dot" id="apiDot">⚪ No Key</div>
+    <select class="lang-sel" id="langSel" onchange="changeLang(this.value)">
+      <option value="en">🌐 English</option>
+      <option value="ur">🇵🇰 اردو</option>
+      <option value="ar">🇸🇦 العربية</option>
+      <option value="hi">🇮🇳 हिंदी</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="es">🇪🇸 Español</option>
+    </select>
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+    <button class="btn-login" onclick="openModal('login')">Sign In</button>
+    <button class="btn-signup" onclick="openModal('signup')">Get Started Free →</button>
+  </div>
+</div>
+
+<div class="sb-ov" id="sbOv" onclick="closeSB()"></div>
+
+<!-- ════════════ HOME PAGE ════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero-wrap">
+    <div class="hero-badge">✦ Trusted by 10,000+ Creators Worldwide</div>
+    <h1 class="hero">Your AI Prompts.<br/><span class="g">Perfected. Instantly.</span></h1>
+    <p class="hero-sub">PromptVault AI is the world's most advanced prompt engineering platform — generating, refining, and executing expert-level AI prompts across every category, in any language, on any device.</p>
+    <div class="hero-btns">
+      <button class="btn-h1" onclick="showPage('app')">✦ Start for Free — No Card Required</button>
+      <button class="btn-h2" onclick="document.getElementById('hiw').scrollIntoView({behavior:'smooth'})">Watch How It Works ↓</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n">500+</div><div class="stat-l">Expert Templates</div></div>
+      <div class="stat"><div class="stat-n">10</div><div class="stat-l">Professional Categories</div></div>
+      <div class="stat"><div class="stat-n">6+</div><div class="stat-l">Languages Supported</div></div>
+      <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Free to Get Started</div></div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="sec" id="hiw">
+    <div class="sec-center">
+      <div class="sec-badge">How It Works</div>
+      <div class="sec-title">From Concept to Output<br/>in Under 30 Seconds</div>
+      <p class="sec-sub center">No technical expertise required. Simply describe your objective, and our AI engineers the perfect prompt — then executes it for you.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-n">01</div><div class="step-title">Select Your Category</div><div class="step-desc">Choose from 10 professionally curated categories — Food & Restaurant, Business Strategy, AI Video Production, and more. Each category contains 50+ expert-crafted templates.</div></div>
+      <div class="step-card"><div class="step-n">02</div><div class="step-title">Describe Your Objective</div><div class="step-desc">Tell PromptVault what you need — in plain language, in any of 6+ supported languages including Urdu, Arabic, Hindi, and English. Our AI understands context and intent.</div></div>
+      <div class="step-card"><div class="step-n">03</div><div class="step-title">Receive Your Expert Prompt</div><div class="step-desc">Get a precisely engineered, production-ready AI prompt — optimized for role assignment, task clarity, output format, and tone. Ready to deploy anywhere.</div></div>
+      <div class="step-card"><div class="step-n">04</div><div class="step-title">Execute & Get Full Output</div><div class="step-desc">Don't stop at the prompt. Run it directly within PromptVault and receive the complete AI-generated output — text, image prompts, or video direction — in one click.</div></div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="sec-full">
+    <div style="max-width:1160px;margin:0 auto;">
+      <div class="sec-center">
+        <div class="sec-badge">Platform Features</div>
+        <div class="sec-title">Everything a Professional<br/>Needs in One Platform</div>
+        <p class="sec-sub center">We built PromptVault AI so you never have to switch between tools again.</p>
+      </div>
+      <div class="feats-grid">
+        <div class="feat"><div class="feat-ic">🤖</div><div class="feat-title">Intelligent Prompt Engineering</div><div class="feat-desc">Our AI doesn't just write prompts — it engineers them. Each output includes precise role definition, task framing, format instructions, and tone calibration for maximum AI performance.</div></div>
+        <div class="feat"><div class="feat-ic">▶</div><div class="feat-title">One-Click Prompt Execution</div><div class="feat-desc">Generate your prompt and execute it immediately within the platform. Receive the full AI-generated output — no copy-pasting to external tools, no context switching.</div></div>
+        <div class="feat"><div class="feat-ic">🌍</div><div class="feat-title">Native Multilingual Intelligence</div><div class="feat-desc">PromptVault AI operates natively in Urdu, Arabic, Hindi, English, French, and Spanish. Input in any language, receive output in the same — with no degradation in quality.</div></div>
+        <div class="feat"><div class="feat-ic">🖼️</div><div class="feat-title">Advanced Image Prompt Studio</div><div class="feat-desc">Generate production-grade image prompts for FLUX (free), Midjourney, and DALL-E. Every prompt includes artistic style, lighting setup, camera perspective, color palette, and quality modifiers.</div></div>
+        <div class="feat"><div class="feat-ic">🎬</div><div class="feat-title">Cinematic Video Direction</div><div class="feat-desc">Create director-level video prompts for Runway ML and Kling AI. Specify camera movement, scene composition, atmospheric lighting, and visual storytelling style with professional precision.</div></div>
+        <div class="feat"><div class="feat-ic">🔒</div><div class="feat-title">Enterprise-Grade Security</div><div class="feat-desc">Your API keys are stored exclusively in your local browser. We never transmit, store, or access your credentials. Your data remains entirely under your control.</div></div>
+        <div class="feat"><div class="feat-ic">📱</div><div class="feat-title">Universal Device Compatibility</div><div class="feat-desc">Engineered for flawless performance across smartphones, tablets, and desktops. A consistent, professional experience — regardless of screen size or operating system.</div></div>
+        <div class="feat"><div class="feat-ic">⚡</div><div class="feat-title">Instant Access, Zero Friction</div><div class="feat-desc">No downloads. No installations. Open your browser and access the full platform instantly — from anywhere in the world, on any connection.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="sec">
+    <div class="sec-center">
+      <div class="sec-badge">Template Library</div>
+      <div class="sec-title">500+ Expert Templates<br/>Across 10 Professional Categories</div>
+      <p class="sec-sub center">Every template is professionally crafted, regularly updated, and optimized for real-world results. Select a category to explore.</p>
+    </div>
+    <div class="cats-grid">
+      <div class="cat-card" onclick="showPage('app');selCat('food');"><div class="cat-ic">🍽️</div><div class="cat-name">Food & Restaurant</div><div class="cat-count">50+ Templates</div></div>
+      <div class="cat-card" onclick="showPage('app');selCat('business');"><div class="cat-ic">💼</div><div class="cat-name">Business Strategy</div><div class="cat-count">50+ Templates</div></div>
+      <div class="cat-card" onclick="showPage('app');selCat('social');"><div class="cat-ic">📱</div><div class="cat-name">Social Media</div><div class="cat-count">50+ Templates</div></div>
+      <div class="cat-card" onclick="showPage('app');selCat('marketing');"><div class="cat-ic">📣</div><div class="cat-name">Marketing & Growth</div><div class="cat-count">50+ Templates</div></div>
+      <div class="cat-card" onclick="showPage('app');selCat('coding');"><div class="cat-ic">💻</div><div class="cat-name">Coding & Technology</div><div class="cat-count">50+ Templates</div></div>
+      <div class="cat-card" onclick="showPage('app');selCat('education');"><div class="cat-ic">📚</div><div class="cat-name">Education & Learning</div><div class="cat-count">50+ Templates</div></div>
+      <div class="cat-card" onclick="showPage('app');selCat('creative');"><div class="cat-ic">🎨</div><div class="cat-name">Creative Writing</div><div class="cat-count">50+ Templates</div></div>
+      <div class="cat-card" onclick="showPage('app');selCat('ecommerce');"><div class="cat-ic">🛒</div><div class="cat-name">E-Commerce & Retail</div><div class="cat-count">50+ Templates</div></div>
+      <div class="cat-card" onclick="showPage('app');selCat('video');"><div class="cat-ic">🎬</div><div class="cat-name">AI Video Production</div><div class="cat-count">50+ Templates</div></div>
+      <div class="cat-card" onclick="showPage('app');selCat('health');"><div class="cat-ic">💊</div><div class="cat-name">Health & Wellness</div><div class="cat-count">50+ Templates</div></div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="sec-full">
+    <div style="max-width:1160px;margin:0 auto;">
+      <div class="sec-center">
+        <div class="sec-badge">Client Success</div>
+        <div class="sec-title">Professionals Who Rely<br/>on PromptVault AI Daily</div>
+        <p class="sec-sub center">Join a growing community of creators, entrepreneurs, and agencies who have made PromptVault AI their competitive advantage.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi"><div class="testi-stars">★★★★★</div><div class="testi-txt">"PromptVault AI has fundamentally transformed how our content team operates. The quality of prompts we generate in seconds would have taken our team hours to craft manually. The multilingual capability alone has opened entirely new markets for us."</div><div class="testi-auth"><div class="testi-av">👨</div><div><div class="testi-name">Ahmed Khalid</div><div class="testi-role">Head of Content, Digital Agency — Pakistan</div></div></div></div>
+        <div class="testi"><div class="testi-stars">★★★★★</div><div class="testi-txt">"As a business owner serving Arabic-speaking clients, I needed a platform that truly understood my language and market. PromptVault AI delivers exceptional results in Arabic every single day. It has become indispensable to my operations."</div><div class="testi-auth"><div class="testi-av">👩</div><div><div class="testi-name">Fatima Al-Rashidi</div><div class="testi-role">CEO, E-Commerce Brand — UAE</div></div></div></div>
+        <div class="testi"><div class="testi-stars">★★★★★</div><div class="testi-txt">"The video prompt engineering capability is on another level. My Runway ML outputs went from mediocre to genuinely cinematic after using PromptVault. For any serious video creator, this platform is non-negotiable."</div><div class="testi-auth"><div class="testi-av">👨</div><div><div class="testi-name">Marcus Thompson</div><div class="testi-role">Creative Director & Video Producer — USA</div></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div style="max-width:1160px;margin:80px auto 0;">
+    <div class="cta-box">
+      <div class="cta-title">Ready to Elevate Your<br/>AI Workflow?</div>
+      <p class="cta-sub">Join over 10,000 professionals using PromptVault AI to generate better outputs, faster. Start completely free — no credit card required.</p>
+      <button class="btn-h1" onclick="openModal('signup')">✦ Create Your Free Account</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px;"><div class="logo-ic">✦</div><span>PromptVault AI</span></div>
+        <p class="footer-desc">The world's most advanced AI prompt engineering platform. Trusted by professionals across 50+ countries.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Platform</div>
+        <a onclick="showPage('app')">Launch App</a>
+        <a onclick="showPage('pricing')">Pricing Plans</a>
+        <a onclick="showPage('app')">Template Library</a>
+        <a onclick="showPage('app')">AI Generator</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <a onclick="showPage('contact')">Contact Us</a>
+        <a>About PromptVault</a>
+        <a>Privacy Policy</a>
+        <a>Terms of Service</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Languages</div>
+        <a onclick="changeLang('en')">English</a>
+        <a onclick="changeLang('ur')">اردو (Urdu)</a>
+        <a onclick="changeLang('ar')">العربية (Arabic)</a>
+        <a onclick="changeLang('hi')">हिंदी (Hindi)</a>
+        <a onclick="changeLang('fr')">Français</a>
+        <a onclick="changeLang('es')">Español</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 PromptVault AI. All rights reserved. Engineered with precision in Pakistan 🇵🇰 for the world 🌐</p>
+      <p>hello@promptvault.ai</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ APP PAGE ════════════ -->
+<div class="page" id="page-app">
+  <div class="app-layout">
+    <div class="sidebar" id="sidebar">
+      <div class="sb-label" id="lbl-cat">Categories</div>
+      <div id="catList"></div>
+    </div>
+    <div class="main-area">
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('prompts',this)">📚 Templates <span class="bdg bf">Free</span></button>
+        <button class="tab" onclick="showTab('generator',this)">✦ AI Generator <span class="bdg bp">AI</span></button>
+        <button class="tab" onclick="showTab('image',this)">🖼️ Image Studio</button>
+        <button class="tab" onclick="showTab('video',this)">🎬 Video Direction</button>
+      </div>
+      <div class="pane active" id="pane-prompts">
+        <input class="srch" id="srch" placeholder="Search 500+ templates..." oninput="renderCards()"/>
+        <div class="pgrid" id="cardsGrid"></div>
+      </div>
+      <div class="pane" id="pane-generator">
+        <div class="panel">
+          <div class="ptitle">✦ <span id="lbl-gen">AI Prompt Engineer</span></div>
+          <div class="plabel" id="lbl-desc">Describe your objective in any language:</div>
+          <textarea class="ta" id="genReq" placeholder="e.g. I need a high-converting prompt for crafting a food business Instagram post in Urdu targeting young Pakistani professionals..."></textarea>
+          <div class="brow">
+            <button class="btn bpri" id="genBtn" onclick="doGen()">✦ Engineer My Prompt</button>
+            <button class="btn bout" onclick="clearGen()">Clear</button>
+          </div>
+          <div id="genOut" style="display:none;margin-top:18px;">
+            <div class="plabel">✅ Your Engineered Prompt — Production Ready:</div>
+            <div class="outbox" id="genTxt"></div>
+            <div class="orow">
+              <button class="bcopy" onclick="cp('genTxt')">📋 Copy Prompt</button>
+              <button class="btn bpri" onclick="doRun()" style="font-size:12px;padding:8px 16px;">▶ Execute & Get Full Output</button>
+            </div>
+          </div>
+          <div id="runOut" style="display:none;margin-top:18px;">
+            <div class="plabel">🤖 AI-Generated Output:</div>
+            <div class="outbox" id="runTxt"></div>
+            <div class="orow"><button class="bcopy" onclick="cp('runTxt')">📋 Copy Output</button></div>
+          </div>
+        </div>
+        <div class="api-sec">
+          <div class="plabel">🔑 Gemini API Key <span style="color:var(--text3);font-size:11px;text-transform:none;letter-spacing:0;">(Stored locally in your browser — never transmitted)</span></div>
+          <div class="api-row">
+            <input class="api-inp" type="password" id="apiInp" placeholder="Paste your Gemini API key to activate AI..."/>
+            <button class="btn bpri" onclick="saveKey()" style="white-space:nowrap;padding:10px 18px;">Activate</button>
+          </div>
+          <div style="margin-top:10px;font-size:11px;color:var(--text3);">Obtain your free key at <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--accent2);font-weight:600;">aistudio.google.com</a> — takes under 60 seconds.</div>
+        </div>
+      </div>
+      <div class="pane" id="pane-image">
+        <div class="panel">
+          <div class="ptitle">🖼️ Image Prompt Studio</div>
+          <div class="plabel">Describe your visual concept (any language):</div>
+          <textarea class="ta" id="imgReq" placeholder="e.g. A premium Pakistani restaurant interior at golden hour — warm ambient lighting, biryani as hero dish, luxury tableware, editorial photography style..."></textarea>
+          <div class="brow"><button class="btn bgrn" onclick="doImg()">🖼️ Engineer Image Prompt</button></div>
+          <div id="imgOut" style="display:none;margin-top:18px;">
+            <div class="plabel">✅ Production-Ready for FLUX / Midjourney / DALL-E:</div>
+            <div class="outbox" id="imgTxt"></div>
+            <div class="orow">
+              <button class="bcopy" onclick="cp('imgTxt')">📋 Copy Prompt</button>
+              <a class="bext" href="https://flux1.ai" target="_blank">🆓 Generate on FLUX (Free)</a>
+              <a class="bext" href="https://labs.openai.com" target="_blank">Open DALL-E</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pane" id="pane-video">
+        <div class="panel">
+          <div class="ptitle">🎬 Video Direction Studio</div>
+          <div class="plabel">Describe your cinematic vision (any language):</div>
+          <textarea class="ta" id="vidReq" placeholder="e.g. A cinematic 10-second sequence — master chef plating biryani in a premium kitchen, slow-motion steam rising, warm golden lighting, shallow depth of field, luxury food brand aesthetic..."></textarea>
+          <div class="brow"><button class="btn bora" onclick="doVid()">🎬 Engineer Video Prompt</button></div>
+          <div id="vidOut" style="display:none;margin-top:18px;">
+            <div class="plabel">✅ Director-Level Prompt for Runway ML / Kling AI:</div>
+            <div class="outbox" id="vidTxt"></div>
+            <div class="orow">
+              <button class="bcopy" onclick="cp('vidTxt')">📋 Copy Prompt</button>
+              <a class="bext" href="https://app.runwayml.com" target="_blank">🎬 Open Runway ML</a>
+              <a class="bext" href="https://klingai.com" target="_blank">🎬 Open Kling AI</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ PRICING PAGE ════════════ -->
+<div class="page" id="page-pricing">
+  <div class="pricing-wrap">
+    <div class="pg-title">Transparent, Professional Pricing</div>
+    <p class="pg-sub">Invest in your productivity. Every plan includes full access to our template library and multilingual AI engine.</p>
+    <div class="cur-toggle">
+      <button class="cur-btn" id="cur-usd" onclick="setCur('usd')">$ USD — International</button>
+      <button class="cur-btn active" id="cur-pkr" onclick="setCur('pkr')">₨ PKR — Pakistan</button>
+    </div>
+    <div class="price-grid">
+
+      <div class="price-card">
+        <div class="price-name">Starter</div>
+        <div class="price-amt" id="p0-amt">Free</div>
+        <div class="price-per">forever</div>
+        <div style="height:24px;"></div>
+        <div class="price-desc">For individuals exploring the power of professional AI prompt engineering.</div>
+        <div class="price-div"></div>
+        <ul class="price-feats">
+          <li><span class="check">✓</span>10 AI generations per day</li>
+          <li><span class="check">✓</span>Access to all 10 categories</li>
+          <li><span class="check">✓</span>500+ template library</li>
+          <li><span class="check">✓</span>6 languages supported</li>
+          <li><span class="check">✓</span>Image prompt generator</li>
+          <li><span class="check">✓</span>Video prompt generator</li>
+          <li><span class="cross">✕</span><span class="no">Save & organize prompts</span></li>
+          <li><span class="cross">✕</span><span class="no">Priority AI processing</span></li>
+          <li><span class="cross">✕</span><span class="no">API access</span></li>
+        </ul>
+        <button class="btn-pp btn-pp-o" onclick="showPage('app')">Begin for Free</button>
+      </div>
+
+      <div class="price-card pop">
+        <div class="pop-badge">⭐ Most Popular</div>
+        <div class="price-name">Professional</div>
+        <div class="price-amt" id="p1-amt">₨8,500</div>
+        <div class="price-per">/month, billed monthly</div>
+        <div class="price-orig" id="p1-orig">Regular ₨12,000/month</div>
+        <div class="price-desc">For serious creators, freelancers, and professionals who demand unlimited performance.</div>
+        <div class="price-div"></div>
+        <ul class="price-feats">
+          <li><span class="check">✓</span>Unlimited AI generations</li>
+          <li><span class="check">✓</span>Everything in Starter</li>
+          <li><span class="check">✓</span>Priority AI processing speed</li>
+          <li><span class="check">✓</span>Save & organize prompt library</li>
+          <li><span class="check">✓</span>Advanced image prompt studio</li>
+          <li><span class="check">✓</span>Advanced video direction</li>
+          <li><span class="check">✓</span>Dedicated email support</li>
+          <li><span class="cross">✕</span><span class="no">API access</span></li>
+          <li><span class="cross">✕</span><span class="no">Team collaboration</span></li>
+        </ul>
+        <button class="btn-pp btn-pp-p" onclick="openModal('signup')">Start Professional Trial</button>
+      </div>
+
+      <div class="price-card">
+        <div class="price-name">Enterprise</div>
+        <div class="price-amt" id="p2-amt">₨22,000</div>
+        <div class="price-per">/month, billed monthly</div>
+        <div class="price-orig" id="p2-orig">Regular ₨32,000/month</div>
+        <div class="price-desc">For agencies, studios, and teams requiring maximum capability and white-label flexibility.</div>
+        <div class="price-div"></div>
+        <ul class="price-feats">
+          <li><span class="check">✓</span>Everything in Professional</li>
+          <li><span class="check">✓</span>Full API access</li>
+          <li><span class="check">✓</span>Up to 10 team seats</li>
+          <li><span class="check">✓</span>Custom prompt categories</li>
+          <li><span class="check">✓</span>White-label deployment</li>
+          <li><span class="check">✓</span>Advanced analytics dashboard</li>
+          <li><span class="check">✓</span>Priority 24/7 support</li>
+          <li><span class="check">✓</span>Custom AI model integration</li>
+          <li><span class="check">✓</span>Dedicated account manager</li>
+        </ul>
+        <button class="btn-pp btn-pp-o" onclick="showPage('contact')">Contact Our Sales Team</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ CONTACT PAGE ════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-wrap">
+    <div style="text-align:center;margin-bottom:56px;">
+      <div class="sec-badge">Get In Touch</div>
+      <div class="sec-title">We Are Here to Help</div>
+      <p style="font-size:15px;color:var(--text2);line-height:1.75;">Whether you have a question, need support, or want to discuss an enterprise partnership — our team responds within 24 hours.</p>
+    </div>
+    <div class="cg">
+      <div>
+        <div class="ci-title">Let's Start a Conversation</div>
+        <p class="ci-desc">We take every message seriously. Whether you are a solo creator or a large organization, you deserve a thoughtful, personalized response.</p>
+        <div class="ci-item"><div class="ci-ic">📧</div><div><div class="ci-title2">Email</div><div class="ci-val">hello@promptvault.ai</div></div></div>
+        <div class="ci-item"><div class="ci-ic">💬</div><div><div class="ci-title2">WhatsApp Business</div><div class="ci-val">Available for Enterprise inquiries</div></div></div>
+        <div class="ci-item"><div class="ci-ic">⏱️</div><div><div class="ci-title2">Response Commitment</div><div class="ci-val">Within 24 business hours, guaranteed</div></div></div>
+        <div class="ci-item"><div class="ci-ic">📍</div><div><div class="ci-title2">Headquarters</div><div class="ci-val">Pakistan 🇵🇰 — Serving 50+ Countries Worldwide 🌐</div></div></div>
+      </div>
+      <div class="cform">
+        <div class="fg"><label class="flabel">Full Name</label><input class="finput" placeholder="Your full name"/></div>
+        <div class="fg"><label class="flabel">Professional Email</label><input class="finput" type="email" placeholder="your@company.com"/></div>
+        <div class="fg"><label class="flabel">Subject</label><input class="finput" placeholder="How can we assist you?"/></div>
+        <div class="fg"><label class="flabel">Message</label><textarea class="ftextarea" placeholder="Please describe your inquiry in as much detail as you feel comfortable sharing. The more context you provide, the better we can assist you."></textarea></div>
+        <button class="btn bpri" style="width:100%;padding:14px;font-size:14px;justify-content:center;" onclick="showToast('✅ Message sent. We will respond within 24 hours.')">Send Message ✦</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ MODAL ════════════ -->
+<div class="modal-ov" id="modal">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div class="modal-title" id="modal-title">Welcome Back ✦</div>
+    <div class="modal-sub" id="modal-sub">Sign in to access your saved prompts and workspace.</div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tab-login" onclick="switchModal('login')">Sign In</button>
+      <button class="modal-tab" id="tab-signup" onclick="switchModal('signup')">Create Account</button>
+    </div>
+    <button class="social-btn"><img src="https://www.google.com/favicon.ico" width="16" height="16" alt="G"/> Continue with Google</button>
+    <div class="divider">or continue with email</div>
+    <div class="fg" style="margin-bottom:16px;"><label class="flabel">Email Address</label><input class="finput" type="email" placeholder="your@email.com"/></div>
+    <div class="fg" style="margin-bottom:20px;"><label class="flabel">Password</label><input class="finput" type="password" placeholder="••••••••"/></div>
+    <button class="btn bpri" style="width:100%;padding:13px;font-size:14px;justify-content:center;" onclick="closeModal();showToast('✅ Welcome to PromptVault AI — Your workspace is ready.')">Continue →</button>
+    <p style="text-align:center;font-size:12px;color:var(--text3);margin-top:18px;line-height:1.6;">By continuing, you agree to our <span style="color:var(--accent2);cursor:pointer;">Terms of Service</span> and <span style="color:var(--accent2);cursor:pointer;">Privacy Policy</span></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const GM="https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=";
+let apiKey=localStorage.getItem("pv_k")||"";
+let lang="en",cat="food",sel=null,vis=[];
+let currency="pkr";
+
+try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;if(!tz.includes("Karachi")&&!tz.includes("Pakistan")){currency="usd";}}catch(e){}
+
+if(apiKey)setApi(true);
+
+const PRICES={
+  usd:{p1:"$29",p1o:"Regular $44/month",p2:"$79",p2o:"Regular $109/month"},
+  pkr:{p1:"₨8,500",p1o:"Regular ₨12,000/month",p2:"₨22,000",p2o:"Regular ₨32,000/month"}
+};
+
+function setCur(c){
+  currency=c;
+  document.getElementById("cur-usd").className="cur-btn"+(c==="usd"?" active":"");
+  document.getElementById("cur-pkr").className="cur-btn"+(c==="pkr"?" active":"");
+  const p=PRICES[c];
+  document.getElementById("p1-amt").textContent=p.p1;
+  document.getElementById("p1-orig").textContent=p.p1o;
+  document.getElementById("p2-amt").textContent=p.p2;
+  document.getElementById("p2-orig").textContent=p.p2o;
+}
+
+const L={
+  en:{cat:"Categories",desc:"Describe your objective in any language:",gen:"AI Prompt Engineer",note:""},
+  ur:{cat:"زمرہ جات",desc:"اپنا مقصد بیان کریں:",gen:"اے آئی پرامپٹ انجینئر",note:"Please respond in Urdu."},
+  ar:{cat:"الفئات",desc:"صف هدفك:",gen:"مهندس البرومبت الذكي",note:"Please respond in Arabic."},
+  hi:{cat:"श्रेणियाँ",desc:"अपना उद्देश्य बताएं:",gen:"AI प्रॉम्प्ट इंजीनियर",note:"Please respond in Hindi."},
+  fr:{cat:"Catégories",desc:"Décrivez votre objectif:",gen:"Ingénieur de Prompts IA",note:"Please respond in French."},
+  es:{cat:"Categorías",desc:"Describe tu objetivo:",gen:"Ingeniero de Prompts IA",note:"Please respond in Spanish."}
+};
+
+const CATS=[
+  {id:"food",i:"🍽️",l:{en:"Food & Restaurant",ur:"کھانا و ریستوران",ar:"الطعام والمطاعم",hi:"भोजन",fr:"Restauration",es:"Alimentación"}},
+  {id:"business",i:"💼",l:{en:"Business Strategy",ur:"کاروباری حکمت عملی",ar:"استراتيجية الأعمال",hi:"व्यापार",fr:"Stratégie d'Affaires",es:"Estrategia Empresarial"}},
+  {id:"social",i:"📱",l:{en:"Social Media",ur:"سوشل میڈیا",ar:"وسائل التواصل",hi:"सोशल मीडिया",fr:"Réseaux Sociaux",es:"Redes Sociales"}},
+  {id:"marketing",i:"📣",l:{en:"Marketing & Growth",ur:"مارکیٹنگ",ar:"التسويق والنمو",hi:"मार्केटिंग",fr:"Marketing",es:"Marketing"}},
+  {id:"coding",i:"💻",l:{en:"Coding & Technology",ur:"کوڈنگ و ٹیکنالوجی",ar:"البرمجة والتقنية",hi:"कोडिंग",fr:"Programmation",es:"Programación"}},
+  {id:"education",i:"📚",l:{en:"Education & Learning",ur:"تعلیم",ar:"التعليم والتعلم",hi:"शिक्षा",fr:"Éducation",es:"Educación"}},
+  {id:"creative",i:"🎨",l:{en:"Creative Writing",ur:"تخلیقی تحریر",ar:"الكتابة الإبداعية",hi:"रचनात्मक लेखन",fr:"Écriture Créative",es:"Escritura Creativa"}},
+  {id:"ecommerce",i:"🛒",l:{en:"E-Commerce & Retail",ur:"ای کامرس",ar:"التجارة الإلكترونية",hi:"ई-कॉमर्स",fr:"E-Commerce",es:"Comercio Electrónico"}},
+  {id:"video",i:"🎬",l:{en:"AI Video Production",ur:"اے آئی ویڈیو",ar:"إنتاج الفيديو بالذكاء",hi:"AI वीडियो",fr:"Production Vidéo IA",es:"Producción de Video IA"}},
+  {id:"health",i:"💊",l:{en:"Health & Wellness",ur:"صحت و تندرستی",ar:"الصحة والعافية",hi:"स्वास्थ्य",fr:"Santé & Bien-être",es:"Salud & Bienestar"}}
+];
+
+const P={
+  food:[{t:"Restaurant Menu Engineering",d:"Craft compelling, appetite-stimulating descriptions that drive orders and elevate perceived value",g:"Revenue"},{t:"Food Brand Social Strategy",d:"High-engagement Instagram and Facebook content that builds loyal food communities",g:"Social"},{t:"Professional Recipe Documentation",d:"Precise, reproducible recipes formatted to culinary industry standards",g:"Content"},{t:"Editorial Food Photography Captions",d:"Sophisticated captions that transform food photos into brand storytelling",g:"Branding"},{t:"Guest Review Management",d:"Professional, empathetic responses that convert critics into loyal advocates",g:"Reputation"},{t:"Restaurant Campaign Emails",d:"Revenue-driving promotional emails with measurable conversion rates",g:"Marketing"},{t:"Food Brand Identity Copy",d:"Compelling brand voice and positioning for food and beverage businesses",g:"Branding"},{t:"Menu Pricing Psychology",d:"Strategic copy that communicates value and increases average order value",g:"Strategy"}],
+  business:[{t:"Comprehensive Business Plan",d:"Investor-ready business plans with financial projections and market analysis",g:"Strategy"},{t:"Investor Pitch Narrative",d:"Compelling pitch deck content that secures meetings and funding",g:"Funding"},{t:"High-Converting Product Copy",d:"Sales-focused product descriptions that address objections and drive decisions",g:"Sales"},{t:"Strategic Outreach Campaigns",d:"Personalized cold outreach sequences with measurable response rates",g:"Sales"},{t:"Executive Business Proposals",d:"Formal proposals that communicate professionalism and close deals",g:"B2B"},{t:"Leadership Communication",d:"Clear, decisive communication frameworks for executive teams",g:"Leadership"},{t:"Brand Mission Architecture",d:"Purpose-driven mission, vision, and values that attract talent and customers",g:"Branding"},{t:"Strategic Market Analysis",d:"SWOT, competitive analysis, and market positioning frameworks",g:"Intelligence"}],
+  social:[{t:"Viral Content Architecture",d:"Psychologically optimized hooks that stop the scroll and drive engagement",g:"Viral"},{t:"Authority Thread Strategy",d:"Long-form Twitter/X threads that establish thought leadership",g:"Authority"},{t:"Short-Form Video Scripts",d:"Precisely structured scripts for Instagram Reels optimized for retention",g:"Video"},{t:"YouTube SEO Optimization",d:"Search-optimized titles, descriptions, and tags for maximum discoverability",g:"SEO"},{t:"TikTok Trend Integration",d:"Platform-native content that leverages trends for organic reach",g:"Organic"},{t:"LinkedIn Thought Leadership",d:"Executive-level content that builds professional authority and pipeline",g:"B2B"},{t:"Content Calendar Framework",d:"Strategic monthly content planning aligned with business objectives",g:"Strategy"},{t:"Story Engagement Series",d:"Interactive story sequences designed to maximize saves and shares",g:"Engagement"}],
+  marketing:[{t:"Performance Ad Copy",d:"Direct-response ad copy engineered for ROAS on Facebook and Google",g:"Paid"},{t:"SEO Content Strategy",d:"Search-optimized long-form content that ranks and converts",g:"SEO"},{t:"Brand Voice Architecture",d:"Comprehensive brand communication guidelines ensuring consistency",g:"Brand"},{t:"Integrated Campaign Strategy",d:"Full-funnel marketing campaigns from awareness to conversion",g:"Strategy"},{t:"Buyer Persona Intelligence",d:"Data-driven customer profiles for precision targeting and messaging",g:"Research"},{t:"Email Automation Sequences",d:"Behavioral email campaigns that nurture leads into customers",g:"Automation"},{t:"Landing Page Conversion Copy",d:"High-converting landing page content optimized for specific audiences",g:"CRO"},{t:"Product Launch Architecture",d:"Comprehensive go-to-market strategy with phased execution plan",g:"Launch"}],
+  coding:[{t:"Code Quality Review",d:"Comprehensive code analysis with actionable improvement recommendations",g:"Quality"},{t:"Intelligent Debug Analysis",d:"Systematic bug identification and resolution with root cause analysis",g:"Debug"},{t:"API Reference Documentation",d:"Clear, comprehensive technical documentation to developer standards",g:"Docs"},{t:"Component Architecture",d:"Scalable React/Vue components following modern engineering principles",g:"Frontend"},{t:"Process Automation Scripts",d:"Efficient Python automation for repetitive operational tasks",g:"DevOps"},{t:"Database Architecture Design",d:"Optimized schema design for performance and scalability",g:"Backend"},{t:"Code Comprehension Guide",d:"Clear explanations of complex codebases for team onboarding",g:"Education"},{t:"Test Coverage Strategy",d:"Comprehensive unit and integration testing frameworks",g:"Quality"}],
+  education:[{t:"Curriculum Design Framework",d:"Structured lesson plans aligned with learning objectives and outcomes",g:"Pedagogy"},{t:"Assessment Question Bank",d:"Diverse, level-appropriate quiz formats for any subject domain",g:"Assessment"},{t:"Comprehensive Study Systems",d:"Research-backed study materials optimized for retention and recall",g:"Learning"},{t:"Academic Writing Excellence",d:"Precisely structured academic essays meeting institutional standards",g:"Academic"},{t:"Concept Simplification",d:"Transform complex topics into accessible, engaging explanations",g:"Communication"},{t:"Research Methodology Guide",d:"Structured research paper frameworks meeting academic standards",g:"Research"},{t:"Spaced Repetition Flashcards",d:"Scientifically optimized flashcard sets for long-term retention",g:"Memory"},{t:"Examination Preparation",d:"Targeted practice question banks for standardized examinations",g:"Preparation"}],
+  creative:[{t:"Opening Scene Architecture",d:"Psychologically compelling story openings that demand continuation",g:"Narrative"},{t:"Character Psychology Profile",d:"Dimensionally rich character profiles with authentic behavioral patterns",g:"Character"},{t:"Verse Composition Studio",d:"Structured poetry across forms — from haiku to epic — with thematic depth",g:"Poetry"},{t:"Screenplay & Dialogue Craft",d:"Professional-standard screenplay formatting with authentic dialogue",g:"Script"},{t:"Commercial Songwriting",d:"Market-aware lyrics for any genre, mood, and target demographic",g:"Music"},{t:"Speculative World Design",d:"Internally consistent fictional worlds with detailed lore and systems",g:"Worldbuilding"},{t:"Publishing-Ready Blurbs",d:"Commercial back-cover copy that drives purchasing decisions",g:"Publishing"},{t:"Narrative Twist Engineering",d:"Plot pivots that satisfy genre expectations while subverting them",g:"Craft"}],
+  ecommerce:[{t:"SEO Product Title System",d:"Keyword-rich product titles engineered for search ranking and click-through",g:"Discovery"},{t:"Amazon Listing Optimization",d:"Fully optimized Amazon listings targeting A9 algorithm requirements",g:"Amazon"},{t:"Review Acquisition Campaigns",d:"Post-purchase sequences that systematically build social proof",g:"Reputation"},{t:"Cart Recovery Sequences",d:"Behavioral email sequences that recover abandoned revenue",g:"Recovery"},{t:"Product Comparison Content",d:"Decision-stage content that positions your product as the clear choice",g:"Conversion"},{t:"Revenue Expansion Scripts",d:"Natural upsell and cross-sell messaging that increases LTV",g:"Revenue"},{t:"Legal Policy Documentation",d:"Comprehensive, customer-friendly policy documentation",g:"Trust"},{t:"Urgency Campaign Copy",d:"Ethically persuasive scarcity and urgency copy for promotional events",g:"Conversion"}],
+  video:[{t:"Cinematic Direction Scripts",d:"Director-level prompts for epic, visually stunning Runway ML sequences",g:"Cinematic"},{t:"Commercial Product Showcase",d:"Premium brand-standard product video direction prompts",g:"Brand"},{t:"Motion Graphics Direction",d:"Animated sequence prompts with precise timing and style specifications",g:"Animation"},{t:"Performance Video Advertising",d:"Conversion-focused 15-30 second video ad direction",g:"Performance"},{t:"Documentary Realism",d:"Authentic documentary-style visual direction for credibility content",g:"Documentary"},{t:"Music Video Art Direction",d:"Conceptually rich music video scene and visual metaphor direction",g:"Creative"},{t:"Channel Brand Identity Video",d:"Memorable YouTube intro sequences that build channel recognition",g:"Branding"},{t:"Educational Animation Direction",d:"Clear, engaging explainer video visual direction for complex concepts",g:"Education"}],
+  health:[{t:"Periodized Training Architecture",d:"Science-based, goal-specific training programs with progressive overload",g:"Performance"},{t:"Clinical Nutrition Planning",d:"Evidence-based nutritional frameworks with macro and micronutrient guidance",g:"Nutrition"},{t:"Mental Performance Protocols",d:"Evidence-based mindfulness and cognitive performance strategies",g:"Cognition"},{t:"Medical Communication",d:"Clear, accurate health information meeting patient literacy standards",g:"Communication"},{t:"Wellness Content Strategy",d:"Motivational fitness content that builds engaged communities",g:"Community"},{t:"Health Authority Content",d:"Authoritative health and wellness content establishing professional credibility",g:"Authority"},{t:"Behavioral Change Architecture",d:"Evidence-based frameworks for building and sustaining healthy habits",g:"Psychology"},{t:"Body Composition Management",d:"Scientifically grounded, sustainable body composition optimization programs",g:"Performance"}]
+};
+
+function showPage(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page-"+n).classList.add("active");
+  window.scrollTo(0,0);
+  if(n==="app"){renderSB();renderCards();}
+  if(n==="pricing"){setCur(currency);}
+}
+function showTab(n,el){
+  document.querySelectorAll(".pane").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.getElementById("pane-"+n).classList.add("active");
+  el.classList.add("active");
+}
+function renderSB(){
+  const el=document.getElementById("catList");if(!el)return;
+  el.innerHTML=CATS.map(c=>`<button class="cat-btn ${c.id===cat?"active":""}" onclick="selCat('${c.id}')"><span>${c.i}</span>${c.l[lang]||c.l.en}</button>`).join("");
+}
+function selCat(id){cat=id;sel=null;renderSB();renderCards();closeSB();}
+function renderCards(){
+  const g=document.getElementById("cardsGrid");if(!g)return;
+  const q=(document.getElementById("srch")||{value:""}).value.toLowerCase();
+  const list=(P[cat]||[]).filter(p=>!q||p.t.toLowerCase().includes(q)||p.d.toLowerCase().includes(q)||p.g.toLowerCase().includes(q));
+  vis=list;
+  g.innerHTML=list.length?list.map((p,i)=>`<div class="card ${sel===p?"sel":""}" onclick="pick(${i})"><div class="ct">${p.t}</div><div class="cd">${p.d}</div><span class="ctg">${p.g}</span></div>`).join(""):`<div style="color:var(--text3);font-size:13px;padding:20px;grid-column:1/-1;">No templates found for your search.</div>`;
+}
+function pick(i){
+  sel=vis[i];renderCards();
+  document.getElementById("genReq").value="Engineer an expert-level prompt for: "+sel.t+" — "+sel.d;
+  showTab("generator",document.querySelectorAll(".tab")[1]);
+}
+function saveKey(){
+  const k=document.getElementById("apiInp").value.trim();
+  if(!k){alert("Please paste your Gemini API key to activate the AI engine.");return;}
+  apiKey=k;localStorage.setItem("pv_k",k);
+  document.getElementById("apiInp").value="";
+  setApi(true);showToast("✅ AI Engine activated successfully.");
+}
+function setApi(on){
+  const el=document.getElementById("apiDot");
+  el.textContent=on?"🟢 AI Active":"⚪ No Key";
+  el.className="api-dot"+(on?" on":"");
+}
+async function callGem(prompt){
+  if(!apiKey){showPage("app");setTimeout(()=>showTab("generator",document.querySelectorAll(".tab")[1]),100);alert("Please activate your AI Engine with a Gemini API key first.");return null;}
+  const note=L[lang]?.note||"";
+  try{
+    const r=await fetch(GM+apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt+(note?"\n\n"+note:"")}]}]})});
+    const d=await r.json();
+    if(d.error){alert("API Error: "+d.error.message);return null;}
+    return d.candidates?.[0]?.content?.parts?.[0]?.text||"No response generated.";
+  }catch(e){alert("Connection error. Please verify your API key and internet connection.");return null;}
+}
+async function doGen(){
+  const req=document.getElementById("genReq").value.trim();
+  if(!req){alert("Please describe your objective before generating.");return;}
+  const btn=document.getElementById("genBtn");
+  btn.disabled=true;btn.innerHTML='<div class="load"><span></span><span></span><span></span></div> Engineering...';
+  document.getElementById("genOut").style.display="none";
+  document.getElementById("runOut").style.display="none";
+  const r=await callGem(`You are a world-class AI prompt engineer with expertise in prompt optimization, context framing, and output quality maximization. Your task is to engineer one highly optimized, production-ready AI prompt for the following objective: "${req}". Category context: ${cat}. The prompt must include: precise role definition, clear task specification, output format requirements, tone calibration, and any relevant constraints. Output ONLY the engineered prompt itself — no explanations, no preamble, no commentary.`);
+  btn.disabled=false;btn.innerHTML="✦ Engineer My Prompt";
+  if(r){document.getElementById("genTxt").textContent=r;document.getElementById("genOut").style.display="block";}
+}
+async function doRun(){
+  const p=document.getElementById("genTxt").textContent;if(!p)return;
+  document.getElementById("runOut").style.display="none";
+  const el=document.getElementById("runTxt");
+  el.innerHTML='<div class="load"><span></span><span></span><span></span></div>';
+  document.getElementById("runOut").style.display="block";
+  const r=await callGem(p);if(r)el.textContent=r;
+}
+function clearGen(){
+  document.getElementById("genReq").value="";
+  document.getElementById("genOut").style.display="none";
+  document.getElementById("runOut").style.display="none";
+}
+async function doImg(){
+  const req=document.getElementById("imgReq").value.trim();if(!req){alert("Please describe your visual concept.");return;}
+  document.getElementById("imgOut").style.display="none";
+  const r=await callGem(`You are a master AI image prompt engineer with deep expertise in Midjourney, DALL-E 3, and FLUX prompt optimization. Engineer ONE production-grade image generation prompt for the following concept: "${req}". The prompt must specify: primary subject and scene composition, artistic style and medium, lighting setup and quality, camera perspective and lens characteristics, color palette and mood, and quality/rendering modifiers. Output ONLY the engineered prompt. Maximum 3 sentences. No explanations.`);
+  if(r){document.getElementById("imgTxt").textContent=r;document.getElementById("imgOut").style.display="block";}
+}
+async function doVid(){
+  const req=document.getElementById("vidReq").value.trim();if(!req){alert("Please describe your cinematic vision.");return;}
+  document.getElementById("vidOut").style.display="none";
+  const r=await callGem(`You are a professional video director and AI video prompt specialist with mastery of Runway ML and Kling AI. Engineer ONE director-level video generation prompt for: "${req}". Include: opening scene composition and subject action, camera movement and lens characteristics, atmospheric lighting and color grading, visual pacing and duration (5-10 seconds), and overall cinematic style. Output ONLY the engineered prompt. 2-4 sentences. No explanations.`);
+  if(r){document.getElementById("vidTxt").textContent=r;document.getElementById("vidOut").style.display="block";}
+}
+function cp(id){navigator.clipboard.writeText(document.getElementById(id).textContent).then(()=>showToast("✅ Copied to clipboard successfully."));}
+function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",3000);}
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute("data-theme")==="dark";h.setAttribute("data-theme",d?"light":"dark");document.getElementById("themeBtn").textContent=d?"🌙":"☀️";}
+function changeLang(l){
+  lang=l;
+  const lb=L[l];
+  ["lbl-cat","lbl-desc","lbl-gen"].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=id==="lbl-cat"?lb.cat:id==="lbl-desc"?lb.desc:lb.gen;});
+  renderSB();renderCards();
+}
+function toggleSB(){document.getElementById("sidebar").classList.toggle("open");document.getElementById("sbOv").classList.toggle("show");}
+function closeSB(){document.getElementById("sidebar").classList.remove("open");document.getElementById("sbOv").classList.remove("show");}
+function openModal(type){document.getElementById("modal").classList.add("show");switchModal(type);}
+function closeModal(){document.getElementById("modal").classList.remove("show");}
+function switchModal(type){
+  document.getElementById("tab-login").className="modal-tab"+(type==="login"?" active":"");
+  document.getElementById("tab-signup").className="modal-tab"+(type==="signup"?" active":"");
+  document.getElementById("modal-title").textContent=type==="login"?"Welcome Back ✦":"Join PromptVault AI ✦";
+  document.getElementById("modal-sub").textContent=type==="login"?"Sign in to access your workspace and saved prompts.":"Create your free account and start engineering better prompts today.";
+}
+// Init pricing based on location
+setCur(currency);
+</script>
+</body>
+</html>
